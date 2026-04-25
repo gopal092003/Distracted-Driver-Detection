@@ -1,0 +1,17 @@
+project:
+  name: driver-behavior-detection
+  seed: 42
+
+defaults:
+  model: efficientnet
+  training: base
+  augmentations: augmentations
+  paths: paths
+
+system:
+  device: auto   # auto / cpu / gpu
+  num_workers: 4
+
+logging:
+  save_dir: outputs/logs
+  log_interval: 10

@@ -1,0 +1,12 @@
+rotation_range: 15
+width_shift_range: 0.1
+height_shift_range: 0.1
+zoom_range: 0.2
+shear_range: 0.1
+
+horizontal_flip: true
+vertical_flip: false
+
+brightness_range: [0.7, 1.3]
+
+fill_mode: nearest

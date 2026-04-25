@@ -1,39 +1,219 @@
-# Distracted Driver Detection
+# 🚗 Driver Behavior Detection (Distraction Detection)
 
-![Image Dataset](imgs/output.png)
+A scalable deep learning system for detecting driver distractions using CNNs and transfer learning models such as EfficientNet and VGG19.
 
-Distracted Driver Detection is a project aimed at enhancing road safety by using machine learning and computer vision techniques to detect distracted driving behaviors. This repository contains the code and documentation for the project.
+This project is an improved, production-style version of the original work from:
+👉 https://github.com/venkatavamsi01/CNN_VGG19_EfficientNet_Distraction_Detection
 
-## Introduction
+---
 
-Distracted driving is a significant concern as it can lead to accidents, injuries, and even fatalities. This project focuses on developing a solution to detect distracted drivers in real-time using advanced technologies like computer vision and machine learning.
+## 📌 Overview
 
-## Dataset
+Driver distraction is a major cause of road accidents. This project classifies driver behavior into 10 categories such as:
 
-The project uses a dataset from the State Farm Distracted Driver Detection Challenge on Kaggle. The dataset includes around 22,000 images, with a training set of around 17,000 images and a test set of around 5,000 images. Each image is labeled with one of 10 different types of distractions, such as texting, talking on the phone, or reaching behind.
+* Safe driving
+* Texting (left/right)
+* Talking on phone (left/right)
+* Drinking
+* Reaching behind
+* Hair & makeup
+* Talking to passenger
 
-## Methodology
+The system is designed to be:
 
-The project's methodology involves data collection, data pre-processing, and model training. Data augmentation techniques are used to increase the diversity of the training data. The models include a custom CNN, VGG19, and EfficientNetB3. Transfer learning is applied using pre-trained models.
+* Modular
+* Config-driven
+* Scalable
+* Deployment-ready
 
-## Results and Analysis
+---
 
-| Model             | Accuracy (Epoch 20) | Validation Accuracy (Epoch 20) |
-| ----------------- | ------------------- | ------------------------------- |
-| Custom CNN        | 0.8475              | 0.9025                          |
-| VGG19             | 0.5659              | 0.5579                          |
-| EfficientNetB3    | 0.9170              | 0.9462                          |
+## 🧠 Models Used
 
-The project's results show that transfer learning with EfficientNetB3 achieved high accuracy in detecting distracted drivers. The custom CNN model also performed well, demonstrating the effectiveness of the project's architecture and data preparation techniques.
+* Custom CNN
+* Transfer Learning:
 
-PS: there is Something wrong with the VGG19 model, This could be due to issues related to the model's architecture, hyperparameters, or data preprocessing. It's important to thoroughly investigate these aspects to enhance the model's performance(will be Updated soon).
+  * EfficientNetB3
+  * VGG19
 
-## Conclusion
+Supports fine-tuning and configurable architectures via YAML.
 
-The Distracted Driver Detection project holds significant promise for improving road safety. The use of machine learning and transfer learning approaches allows for real-time detection of distracted driving behaviors. This project could lead to the development of driver distraction alert mechanisms that can prevent collisions and save lives on the road.
+---
 
-## Future Work
+## 🏗️ Project Structure
 
-Future development could include integrating the distracted driver detection system with other driving assistance systems and further increasing the accuracy of the detection system.
+```
+driver-behavior-detection/
+│
+├── configs/              # YAML configs
+├── src/                  # Core source code
+│   ├── data/             # Data pipeline
+│   ├── models/           # Model definitions
+│   ├── training/         # Training pipeline
+│   ├── evaluation/       # Metrics & evaluation
+│   ├── inference/        # Prediction logic
+│   ├── visualization/    # Plots & Grad-CAM
+│   └── utils/            # Helpers & logger
+│
+├── app/                  # Streamlit app
+├── models/               # Saved models
+├── outputs/              # Logs, reports, figures
+├── main.py               # Training entry point
+```
 
+---
 
+## ⚙️ Installation
+
+```bash
+git clone https://github.com/gopal092003/Distracted-Driver-Detection
+cd driver-behavior-detection
+
+pip install -r requirements.txt
+```
+
+---
+
+## 📂 Dataset
+
+The dataset should follow this structure:
+
+```
+data/splits/train/
+    c0/
+    c1/
+    ...
+    c9/
+```
+
+Each folder contains images for one class.
+
+> ⚠️ Dataset is not included in this repo due to size.
+
+---
+
+## 🚀 Training
+
+Run training using:
+
+```bash
+python main.py
+```
+
+This will:
+
+* Load config
+* Train model
+* Save checkpoints
+* Save final model
+
+---
+
+## 📊 Evaluation
+
+Evaluation runs automatically after training (if test set exists).
+
+Outputs:
+
+* Classification report (JSON)
+* Confusion matrix (NumPy file)
+
+---
+
+## 🔍 Inference
+
+### Single Image
+
+```python
+from src.inference.predict import predict_image
+
+result = predict_image(model, "image.jpg", config, class_indices)
+print(result)
+```
+
+---
+
+### Real-Time (Webcam)
+
+```python
+from src.inference.realtime import run_realtime_inference
+
+run_realtime_inference(model, config, class_indices)
+```
+
+---
+
+## 🌐 Web App (Streamlit)
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+Features:
+
+* Upload image
+* Get prediction + confidence
+
+---
+
+## 📈 Visualization
+
+* Training curves
+* Confusion matrix
+* Grad-CAM (model explainability)
+
+---
+
+## 🔧 Configuration
+
+All parameters are controlled via YAML:
+
+* `configs/model/` → model configs
+* `configs/training/` → training configs
+* `configs/paths.yaml` → paths
+
+Example:
+
+```yaml
+model:
+  name: EfficientNetB3
+
+training:
+  batch_size: 32
+  epochs: 25
+```
+
+---
+
+## 🔥 Improvements Over Original Repo
+
+* Modular architecture (no notebook dependency)
+* YAML-based configuration
+* Proper preprocessing for pretrained models
+* Inference pipeline (missing in original)
+* Real-time detection support
+* Evaluation metrics beyond accuracy
+* Visualization (Grad-CAM)
+* Streamlit deployment
+
+---
+
+## 📌 Future Improvements
+
+* Hyperparameter tuning
+* Model ensembling
+* Mobile deployment
+* API deployment (FastAPI)
+
+---
+
+## 🤝 Acknowledgement
+
+Original implementation inspiration:
+👉 https://github.com/venkatavamsi01/CNN_VGG19_EfficientNet_Distraction_Detection
+
+---
+
+## 📜 License
+
+This project is for educational and research purposes.

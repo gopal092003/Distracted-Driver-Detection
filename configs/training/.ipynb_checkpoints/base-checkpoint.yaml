@@ -1,0 +1,19 @@
+batch_size: 32
+epochs: 25
+validation_split: 0.2
+
+callbacks:
+  early_stopping:
+    monitor: val_loss
+    patience: 5
+
+  model_checkpoint:
+    monitor: val_loss
+    save_best_only: true
+
+  reduce_lr:
+    monitor: val_loss
+    factor: 0.3
+    patience: 3
+
+shuffle: true
