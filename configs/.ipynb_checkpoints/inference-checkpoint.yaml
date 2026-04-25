@@ -1,8 +1,0 @@
-image_size: 224
-preprocessing: efficientnet
-
-threshold: 0.5
-
-output:
-  show_confidence: true
-  save_predictions: true
