@@ -66,7 +66,7 @@ driver-behavior-detection/
 ## ⚙️ Installation
 
 ```bash
-git clone https://github.com/gopal092003/Distracted-Driver-Detection
+git clone -b refactor-architecture --single-branch https://github.com/gopal092003/Distracted-Driver-Detection.git
 cd driver-behavior-detection
 
 pip install -r requirements.txt
