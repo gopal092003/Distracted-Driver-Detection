@@ -116,7 +116,7 @@ The dataset is not included in this repository due to its size.
 
 Clone the repository:
 
-```bash
+```
 git clone -b refactor-architecture --single-branch https://github.com/gopal092003/Distracted-Driver-Detection.git
 
 cd driver-behavior-detection
@@ -124,7 +124,7 @@ cd driver-behavior-detection
 
 Install the required packages:
 
-```bash
+```
 pip install -r requirements.txt
 ```
 
@@ -134,7 +134,7 @@ pip install -r requirements.txt
 
 Run the training pipeline:
 
-```bash
+```
 python main.py
 ```
 
@@ -187,7 +187,7 @@ run_realtime_inference(model, config, class_indices)
 
 Launch the web interface:
 
-```bash
+```
 streamlit run app/streamlit_app.py
 ```
 
